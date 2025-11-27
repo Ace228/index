@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAYRONE'S WEB PAGE</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg:#0b0b0b;
+    --muted:#9b9b9b;
+    --accent:#ffffff;
+  }
+
+  html, body {
+    height: 100%;
+    margin:0;
+    font-family:sans-serif;
+    background: linear-gradient(180deg,var(--bg),#070707);
+    color: var(--accent);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .wrap{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:20px;
+    padding:40px;
+  }
+
+  .side{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    height: fit-content;
+  }
+
+  /* FIXED AVATAR IMAGE */
+  .avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid rgba(255,255,255,0.06);
+    background:linear-gradient(135deg,#0d0d0d,#171717);
+  }
+
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .name{ font-size:20px; font-weight:700; margin-top:6px; }
+  .title{ font-size:13px; color:var(--muted); letter-spacing:0.08em; }
+  .meta{width:100%;margin-top:8px;padding:12px;border-radius:12px;background: rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px;}
+  .meta .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);}
+  .socials{ display:flex; gap:10px; margin-top:10px; }
+  .sbtn{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:transparent; border:1px solid rgba(255,255,255,0.03); cursor:pointer; transition: transform .28s, box-shadow .28s; color: var(--accent); font-size:18px;}
+  .sbtn:hover{ transform:scale(1.2); box-shadow: 0 0 10px var(--accent); }
+
+  .main{ padding-left:0; }
+  .headline{ font-size:22px; font-weight:700; }
+  .sub{ color:var(--muted); font-size:14px; max-width:100%; margin-bottom:10px; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    padding:8px 12px;
+    border-radius:999px;
+    background:#1a1a1a;
+    border:1px solid rgba(255,255,255,0.04);
+    font-size:13px;
+    color:var(--muted);
+    transition: all 0.3s ease;
+    cursor:pointer;
+  }
+  .chip:hover{
+    background: var(--accent);
+    color:black;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px var(--accent);
+    font-weight: bold;
+  }
+
+  .projects{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .project{
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);
+    border:1px solid rgba(255,255,255,0.02);
+    transition: all 0.3s ease;
+    cursor:pointer;
+  }
+  .project:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+  }
+
+  .project-image{
+    display:none;
+    margin-top:10px;
+    width:100%;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Second page / About Me section */
+  .about-section{
+    margin-top:60px;
+    padding:40px;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .about-section h3{
+    margin-bottom:15px;
+  }
+  .hobbies, .mini-projects{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .hobby, .mini-project{
+    padding:12px;
+    border-radius:12px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);
+    border:1px solid rgba(255,255,255,0.02);
+    transition: all 0.3s ease;
+    cursor:pointer;
+    flex:1 1 150px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .hobby:hover, .mini-project:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+  }
+  .hobby img{
+    margin-top:8px;
+    width:100%;
+    height:auto;
+    flex-grow:1;
+    object-fit:cover;
+    border-radius:8px;
+  }
+  .about-section a{
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .about-section a:hover{
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <aside class="side">
+
+    <div class="avatar">
+      <img src="asd.jpg" alt="Jayrone">
+    </div>
+
+    <div class="name">Jayrone Gines</div>
+    <div class="title">Frontend Developer • Designer</div>
+
+    <div class="meta">
+      <div class="row"><span>Location</span><strong>Philippines</strong></div>
+      <div class="row"><span>Email</span><strong>jayronepogi228@gmail.com</strong></div>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/jayrone.gines.3" class="sbtn" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+
+      <a href="https://www.instagram.com/_j.gnes/" class="sbtn" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://github.com/Ace228" class="sbtn" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github"></i>
+      </a>
+
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- FIRST PAGE CONTENT -->
+    <div class="headline">I'm Jayrone. I make simple, usable interfaces.</div>
+    <div class="sub">I build clean, accessible front-end with attention to performance and detail.</div>
+
+    <section class="section" id="skills">
+      <h3>Skills</h3>
+      <div class="chips">
+        <div class="chip">HTML</div>
+        <div class="chip">SQL</div>
+        <div class="chip">CSS</div>
+        <div class="chip">ADOBE PHOTOSHOP</div>
+        <div class="chip">ADOBE ILLUSTRATOR</div>
+        <div class="chip">ADOBE AFTER EFFECT</div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h3>Accomplished Projects</h3>
+      <div class="projects">
+
+        <div class="project">
+          <strong>Minimal Shop UI</strong>
+          <div style="height:8px"></div>
+          <small>Crozy</small>
+          <img class="project-image" src="aaa.jfif" alt="Minimal Shop UI Image">
+        </div>
+
+        <div class="project">
+          <strong>Library Management System UI</strong>
+          <div style="height:8px"></div>
+          <small>Veritas Libarary</small>
+          <img class="project-image" src="bbb.jfif" alt="Library Management System Image">
+        </div>
+
+        <div class="project" id="portfolio-project">
+          <strong>Resume</strong>
+          <div style="height:8px"></div>
+        </div>
+
+      </div>
+    </section>
+
+   
+    <section class="about-section">
+      <div class="headline">About Me</div>
+      <div class="sub">In my free time, I love experimenting with design, learning new skills, and exploring innovative tech solutions.</div>
+
+      <h3>First click to activate, then hover to interact.</h3>
+      <div class="hobbies">
+        <div class="hobby">
+          <i class="fas fa-gamepad"></i><br>
+          Gaming
+          <img src="ads.jfif" alt="Gaming">
+        </div>
+        <div class="hobby" id="music-hobby">
+          <i class="fas fa-music"></i><br>
+          Music
+          <img src="sda.jfif" alt="Music">
+          <audio id="music-audio" src="qwe.mp3" loop></audio>
+        </div>
+        <div class="hobby">
+          <i class="fas fa-film"></i><br>
+          Movies
+          <img src="dsa.jfif" alt="Movies">
+        </div>
+      </div>
+
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.project').forEach(project => {
+    if (project.id !== "portfolio-project") {
+      project.addEventListener('click', () => {
+        const img = project.querySelector('.project-image');
+        if (img) {
+          img.style.display = img.style.display === 'block' ? 'none' : 'block';
+        }
+      });
+    }
+  });
+
+  document.getElementById("portfolio-project").addEventListener('click', () => {
+    window.open("file:///C:/RESUME/RESUME.html", "_blank");
+  });
+
+  // Music hover play
+  const musicHobby = document.getElementById('music-hobby');
+  const musicAudio = document.getElementById('music-audio');
+
+  musicHobby.addEventListener('mouseenter', () => {
+    musicAudio.play();
+  });
+
+  musicHobby.addEventListener('mouseleave', () => {
+    musicAudio.pause();
+    musicAudio.currentTime = 0;
+  });
+</script>
+
+</body>
+</html>
